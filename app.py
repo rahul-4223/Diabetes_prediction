@@ -15,7 +15,7 @@ model = pickle.load(open('svm_model.pkl', 'rb'))
 def home():
 # ... existing code ...
         
-    return render_template('index.html', prediction=prediction)
+    return render_template('index.html', prediction=None)
 
 if __name__ == '__main__':
     debug_mode = os.environ.get('FLASK_DEBUG', 'false').lower() == 'true'
