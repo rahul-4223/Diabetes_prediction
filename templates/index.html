@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Diabetes Prediction</title>
+    <style>
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f8f9fa;
+      }
+      legend {
+        font-size: 2.5rem;
+        font-weight: 300;
+        color: #343a40;
+      }
+      .form-control {
+        border-radius: 0.25rem;
+        border: 1px solid #98bde5;
+      }
+      .form-control:focus {
+        border-color: #80bdff;
+        box-shadow: 0 0 0 0.2rem rgba(27, 74, 123, 0.25);
+      }
+      .btn-primary {
+        background-color: #007bff;
+        border-color: #007bff;
+      }
+      .btn-primary:hover {
+        background-color: #0056b3;
+        border-color: #0056b3;
+      }
+      .alert {
+        border-radius: 0.25rem;
+      }
+    </style>
+</head>
+<body class="bg-light">
+
+    <div class="container mt-5">
+        
+        <form action="" method="POST">
+          <fieldset class="p-3 border-0">
+            
+            <legend class="text-center text-uppercase">Diabetes Prediction</legend>
+            {% if prediction != -1 %}
+            <div class="flex-container row m-auto justify-content-center">
+              <div class="alert alert-dismissible fade show mt-3 {% if prediction == 1 %} alert-danger {% else %} alert-success {% endif %}" role="alert">
+                {% if prediction == 0 %} 
+                  It is unlikely for the patient to have diabetes!
+                {% else %} 
+                  It is highly likely that the patient already has or will have diabetes!
+                {% endif %}
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+            </div>
+            {% endif %}
+          <div class="flex-container row m-auto justify-content-center">
+            <div class="col-md-4 col-sm-12 m-2 p-1">
+              <label for="pregs">Pregnancies</label>
+              <input type="number" min=0 max=10 class="form-control"  name="pregs" id="pregs" required placeholder="e.g. 3">
+            </div>
+            <div class="col-md-4 col-sm-12 m-2 p-1">
+              <label for="gluc">Glucose Level</label>
+              <input type="number" class="form-control"  name="gluc" id="gluc" required placeholder="e.g. 120">
+            </div>
+          </div>
+
+          <div class="flex-container row m-auto justify-content-center">
+            <div class="col-md-4 col-sm-12 m-2 p-1">
+              <label for="bp">Blood Pressure</label>
+              <input type="number" class="form-control"  name="bp" id="bp" required placeholder="e.g. 80">
+            </div>
+            <div class="col-md-4 col-sm-12 m-2 p-1">
+              <label for="skin">Skin Thickness</label>
+              <input type="number" class="form-control"  name="skin" id="skin" required placeholder="e.g. 20">
+            </div>
+          </div>
+          
+          <div class="flex-container row m-auto justify-content-center">
+            <div class="col-md-4 col-sm-12 m-2 p-1">
+              <label for="insulin">Insulin</label>
+              <input type="number" step=0.1 class="form-control"  name="insulin" id="insulin" required placeholder="e.g. 79">
+            </div>
+            <div class="col-md-4 col-sm-12 m-2 p-1">
+              <label for="bmi">BMI</label>
+              <input type="number" step=0.1 class="form-control"  name="bmi" id="bmi" required placeholder="e.g. 32.0">
+            </div>
+          </div>
+
+          <div class="flex-container row m-auto justify-content-center">
+            <div class="col-md-4 col-sm-12 m-2 p-1">
+              <label for="func">Diabetes Pedigree Function</label>
+              <input type="number" step=0.001 class="form-control"  name="func" id="func" required placeholder="e.g. 0.47">
+            </div>
+            <div class="col-md-4 col-sm-12 m-2 p-1">
+              <label for="age">Age</label>
+              <input type="number" min=21 class="form-control"  name="age" id="age" required placeholder="e.g. 45">
+            </div>
+          </div>
+
+          <div class="flex-container row justify-content-center m-4">
+            <button type="submit" class="btn btn-primary btn-lg">Predict</button>
+          </div>
+        </fieldset>
+        </form>
+    </div>
+    
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js"></script>
+</body>
+</html>

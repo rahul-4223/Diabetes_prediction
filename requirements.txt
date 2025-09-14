@@ -1,0 +1,7 @@
+pandas
+Flask
+seaborn
+matplotlib
+numpy
+scikit-learn
+waitress
